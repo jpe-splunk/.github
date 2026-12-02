@@ -1,0 +1,84 @@
+name: Splunk App Release (reusable)
+
+# The whole release flow for a Splunk app repository in this organization.
+# Every step is inherited from JacobPEvans/.github:
+#   release  -> _release.yml (release-please creates a draft release and tag)
+#   package  -> splunk-package-release.yml (builds and inspects the app, attaches it to the draft)
+#   publish  -> publishes the draft with the release App token, so `release: published` fires
+#
+# Caller shape (an app repository's whole .github/workflows/release.yml):
+#
+#   name: Release
+#   on:
+#     push:
+#       branches: [main]
+#   permissions: {}
+#   jobs:
+#     release:
+#       uses: jpe-splunk/.github/.github/workflows/splunk-app-release.yml@<40-hex commit SHA> # main
+#       permissions:
+#         contents: write
+#         pull-requests: write
+#         statuses: write
+#         checks: read
+#       secrets: inherit
+#
+# The app repository's release-please-config.json package entry sets
+# "draft": true and "force-tag-creation": true, so the package is attached
+# before the release is published.
+#
+# Needs the organization release App: variable GH_ACTION_RELEASE_PLEASE_APP_ID
+# and secret GH_ACTION_RELEASE_PLEASE_PRIVATE_KEY.
+
+on:
+  workflow_call:
+    secrets:
+      GH_ACTION_RELEASE_PLEASE_PRIVATE_KEY:
+        required: false
+
+permissions: {}
+
+jobs:
+  release:
+    if: ${{ github.event.repository.is_template == false }}
+    uses: JacobPEvans/.github/.github/workflows/_release.yml@v1
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: write
+      checks: read
+    secrets:
+      GH_ACTION_RELEASE_PLEASE_PRIVATE_KEY: ${{ secrets.GH_ACTION_RELEASE_PLEASE_PRIVATE_KEY }}
+
+  package:
+    needs: release
+    if: ${{ needs.release.outputs.release_created == 'true' }}
+    uses: JacobPEvans/.github/.github/workflows/splunk-package-release.yml@v1
+    permissions:
+      contents: write
+    with:
+      tag: ${{ needs.release.outputs.tag_name }}
+
+  publish:
+    needs: [release, package]
+    if: ${{ needs.release.outputs.release_created == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        with:
+          client-id: ${{ vars.GH_ACTION_RELEASE_PLEASE_APP_ID }}
+          private-key: ${{ secrets.GH_ACTION_RELEASE_PLEASE_PRIVATE_KEY }}
+          permission-contents: write
+
+      # The App token, not GITHUB_TOKEN: publishing with GITHUB_TOKEN emits no
+      # release: published event for downstream on: release workflows.
+      - name: Publish the draft release
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG_NAME: ${{ needs.release.outputs.tag_name }}
+        run: gh release edit "${TAG_NAME}" --draft=false --latest
