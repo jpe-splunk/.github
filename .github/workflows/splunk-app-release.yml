@@ -1,0 +1,64 @@
+# Reusable Splunk app release flow: release-please creates a draft release,
+# the shared package workflow attaches the inspected Splunk package, and the
+# shared publish workflow publishes the draft.
+#
+# An app repository calls this as its whole .github/workflows/release.yml:
+#
+#   name: Release
+#   on:
+#     push:
+#       branches: [main]
+#   permissions: {}
+#   jobs:
+#     release:
+#       uses: jpe-splunk/.github/.github/workflows/splunk-app-release.yml@<40-hex commit SHA> # main
+#       permissions:
+#         contents: write
+#         pull-requests: write
+#         statuses: write
+#         checks: read
+#       secrets: inherit
+#
+# In the app repo's release-please-config.json, the package entry must set
+# "draft": true and "force-tag-creation": true.
+
+name: Splunk App Release (reusable)
+
+on:
+  workflow_call:
+    secrets:
+      GH_ACTION_RELEASE_PLEASE_PRIVATE_KEY:
+        required: false
+
+permissions: {}
+
+jobs:
+  release:
+    if: ${{ github.event.repository.is_template == false }}
+    uses: JacobPEvans/.github/.github/workflows/_release.yml@v1
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: write
+      checks: read
+    secrets:
+      GH_ACTION_RELEASE_PLEASE_PRIVATE_KEY: ${{ secrets.GH_ACTION_RELEASE_PLEASE_PRIVATE_KEY }}
+
+  package:
+    needs: release
+    if: ${{ needs.release.outputs.release_created == 'true' }}
+    uses: JacobPEvans/.github/.github/workflows/splunk-package-release.yml@v1
+    with:
+      tag: ${{ needs.release.outputs.tag_name }}
+    permissions:
+      contents: write
+
+  publish:
+    needs: [release, package]
+    if: ${{ needs.release.outputs.release_created == 'true' }}
+    uses: JacobPEvans/.github/.github/workflows/_publish-draft-release.yml@v1
+    with:
+      tag: ${{ needs.release.outputs.tag_name }}
+      latest: true
+    secrets:
+      GH_APP_PRIVATE_KEY: ${{ secrets.GH_ACTION_RELEASE_PLEASE_PRIVATE_KEY }}
