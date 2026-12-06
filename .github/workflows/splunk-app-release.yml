@@ -15,7 +15,7 @@ name: Splunk App Release (reusable)
 #   permissions: {}
 #   jobs:
 #     release:
-#       uses: jpe-splunk/.github/.github/workflows/splunk-app-release.yml@<40-hex commit SHA> # main
+#       uses: jpe-splunk/.github/.github/workflows/splunk-app-release.yml@v0
 #       permissions:
 #         contents: write
 #         pull-requests: write
