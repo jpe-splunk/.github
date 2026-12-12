@@ -2,73 +2,75 @@
 
 **A well-organized dump.** Splunk apps and configuration for useful workflows.
 
-<p align="center">
-  <a href="https://docs.jacobpevans.com"><img src="https://img.shields.io/badge/docs-docs.jacobpevans.com-4FB3A9?style=flat-square" alt="Documentation" /></a>
-  <a href="https://www.apache.org/licenses/LICENSE-2.0"><img src="https://img.shields.io/badge/license-Apache--2.0-2F7E78?style=flat-square" alt="Apache-2.0" /></a>
-  <a href="https://www.conventionalcommits.org"><img src="https://img.shields.io/badge/commits-Conventional-E06B4A?style=flat-square" alt="Conventional Commits" /></a>
-</p>
+[![Documentation](https://img.shields.io/badge/docs-docs.jacobpevans.com-4FB3A9?style=flat-square)](https://docs.jacobpevans.com)
+[![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-2F7E78?style=flat-square)](https://www.apache.org/licenses/LICENSE-2.0)
+[![Conventional Commits](https://img.shields.io/badge/commits-Conventional-E06B4A?style=flat-square)](https://www.conventionalcommits.org)
 
 ## What lives here
 
-- Apps for AI services: [Dify](https://github.com/jpe-splunk/Jacobs_App_for_Dify), [LiteLLM](https://github.com/jpe-splunk/Jacobs_App_for_LiteLLM), and [vLLM](https://github.com/jpe-splunk/Jacobs_App_for_vLLM).
-- Operational dashboards and alerts: [Proxmox](https://github.com/jpe-splunk/Jacobs_App_for_Proxmox), [OpenBao](https://github.com/jpe-splunk/Jacobs_App_for_OpenBao), and [shared alerts](https://github.com/jpe-splunk/Jacobs_Alerts_for_Homelab).
-- Configuration and telemetry tools: [Splunk Cloud settings](https://github.com/jpe-splunk/splunk-acs-config) and [telemetry flow](https://github.com/jpe-splunk/Jacobs_Telemetry_Flow_App).
+- Apps for dashboards and alerts:
+[`alerts`](https://github.com/jpe-splunk/Jacobs_Alerts_for_Homelab),
+[`Dify`](https://github.com/jpe-splunk/Jacobs_App_for_Dify), and
+[`Proxmox`](https://github.com/jpe-splunk/Jacobs_App_for_Proxmox).
+
+- App tooling and configuration:
+  [`ACS config`](https://github.com/jpe-splunk/splunk-acs-config),
+  [`LiteLLM`](https://github.com/jpe-splunk/Jacobs_App_for_LiteLLM), and
+  [`telemetry flow`](https://github.com/jpe-splunk/Jacobs_Telemetry_Flow_App).
 
 The full table below is regenerated every week from each repository's own
-description and topics, so it never goes stale. (It also never takes a day off.)
+description and topics, so it never goes stale. (It also never takes a day
+off.)
 
 <!-- org-index:start -->
 ## Repositories
 
 ### ai
 
-| Repository | Description |
-| --- | --- |
-| [Jacobs_App_for_Dify](https://github.com/jpe-splunk/Jacobs_App_for_Dify) | Splunk app: explores Dify activity through dashboards, searches, and alerts. |
+- [Jacobs_App_for_Dify](https://github.com/jpe-splunk/Jacobs_App_for_Dify): Splunk app: explores Dify activity through dashboards, searches, and alerts.
 
 ### homelab
 
-| Repository | Description |
-| --- | --- |
-| [Jacobs_Alerts_for_Homelab](https://github.com/jpe-splunk/Jacobs_Alerts_for_Homelab) | Splunk app: provides shared alerts and KPI dashboards for homelab operations. |
+- [Jacobs_Alerts_for_Homelab](https://github.com/jpe-splunk/Jacobs_Alerts_for_Homelab): Splunk app: provides shared alerts and KPI dashboards for homelab
+  operations.
 
 ### Other
 
-| Repository | Description |
-| --- | --- |
-| [Jacobs_App_for_LiteLLM](https://github.com/jpe-splunk/Jacobs_App_for_LiteLLM) | Splunk app for LiteLLM router searches and alerts. |
-| [Jacobs_App_for_OpenBao](https://github.com/jpe-splunk/Jacobs_App_for_OpenBao) | Splunk app for OpenBao searches and alerts. |
-| [Jacobs_App_for_Proxmox](https://github.com/jpe-splunk/Jacobs_App_for_Proxmox) | Splunk app for Proxmox searches and alerts. |
-| [Jacobs_App_for_vLLM](https://github.com/jpe-splunk/Jacobs_App_for_vLLM) | Splunk app for vLLM serving. |
-| [Jacobs_Telemetry_Flow_App](https://github.com/jpe-splunk/Jacobs_Telemetry_Flow_App) | Splunk app for the Cribl telemetry flow. |
-| [splunk-acs-config](https://github.com/jpe-splunk/splunk-acs-config) | Pull, document, compare and push Splunk Cloud ACS settings (indexes, HEC tokens, allowlists, roles) as JSON files |
+- [Jacobs_App_for_LiteLLM](https://github.com/jpe-splunk/Jacobs_App_for_LiteLLM): Splunk app for LiteLLM router searches and alerts.
+- [Jacobs_App_for_OpenBao](https://github.com/jpe-splunk/Jacobs_App_for_OpenBao): Splunk app for OpenBao searches and alerts.
+- [Jacobs_App_for_Proxmox](https://github.com/jpe-splunk/Jacobs_App_for_Proxmox): Splunk app for Proxmox searches and alerts.
+- [Jacobs_App_for_vLLM](https://github.com/jpe-splunk/Jacobs_App_for_vLLM): Splunk app for vLLM serving.
+- [Jacobs_Telemetry_Flow_App](https://github.com/jpe-splunk/Jacobs_Telemetry_Flow_App): Splunk app for the Cribl telemetry flow.
+- [splunk-acs-config](https://github.com/jpe-splunk/splunk-acs-config): Pull, document, compare and push Splunk Cloud ACS settings (indexes, HEC tokens,
+  allowlists, roles) as JSON files
 
 ### profile
 
-| Repository | Description |
-| --- | --- |
-| [.agents](https://github.com/jpe-splunk/.agents) | Reusable agent skills for authoring and maintaining Splunk apps and workflows. |
-| [.github](https://github.com/jpe-splunk/.github) | Organization profile and community defaults for Splunk app and observability projects. |
+- [.agents](https://github.com/jpe-splunk/.agents): Reusable agent skills for authoring and maintaining Splunk apps and workflows.
+- [.github](https://github.com/jpe-splunk/.github): Organization profile and community defaults for Splunk app and observability projects.
 
 ## Archived repositories (0)
 
-_No archived repositories._
-<!-- org-index:end -->
+_No archived repositories._ <!-- org-index:end -->
 
 ## How to use it
 
-Download a release package from the repo's Releases and install it like any Splunk app.
+Download a release package from the repository’s Releases page and install it
+like any other Splunk app.
 
-Every repository releases with [release-please](https://github.com/googleapis/release-please).
-Pin the moving major tag `v0` to get fixes and features as they land; pin an exact
-`vX.Y.Z` tag when you need the same bytes forever.
+Repositories that publish versions release with
+[release-please](https://github.com/googleapis/release-please). Pin the moving
+major tag `v0` to get fixes and features as they land; pin an exact `vX.Y.Z`
+tag when you need the same bytes forever.
 
 ## Contributing
 
-Issues and pull requests are welcome. Use [Conventional Commits](https://www.conventionalcommits.org),
-sign your commits, and let CI finish before asking for review: every pull request is
+Issues and pull requests are welcome. Use
+[Conventional Commits](https://www.conventionalcommits.org), sign your
+commits, and let CI finish before asking for review: every pull request is
 linted, tested and reviewed by more than one model before a human signs off.
-Found a security problem? Follow [`SECURITY.md`](https://github.com/JacobPEvans/.github/blob/main/SECURITY.md)
+Found a security problem? Follow
+[`SECURITY.md`](https://github.com/JacobPEvans/.github/blob/main/SECURITY.md)
 instead of opening an issue.
 
 ## The family 👪
@@ -85,8 +87,10 @@ instead of opening an issue.
 | [jpe-siem-observability](https://github.com/jpe-siem-observability) | Dashboards, alert rules and wall displays. We watch the watchers. |
 | [jpe-openbao-plugin-secrets](https://github.com/jpe-openbao-plugin-secrets) | OpenBao secrets-engine plugins. Keeping secrets is our Bao-nus. |
 
-Architecture, decisions and how the pieces connect: [docs.jacobpevans.com](https://docs.jacobpevans.com).
+Architecture, decisions and how the pieces connect:
+[docs.jacobpevans.com](https://docs.jacobpevans.com).
 
 ## License
 
-[Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) unless a repository says otherwise.
+[Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) unless a repository
+says otherwise.
