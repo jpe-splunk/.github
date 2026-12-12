@@ -2,11 +2,9 @@
 
 **A well-organized dump.** Splunk apps and configuration for useful workflows.
 
-<p align="center">
-  <a href="https://docs.jacobpevans.com"><img src="https://img.shields.io/badge/docs-docs.jacobpevans.com-4FB3A9?style=flat-square" alt="Documentation" /></a>
-  <a href="https://www.apache.org/licenses/LICENSE-2.0"><img src="https://img.shields.io/badge/license-Apache--2.0-2F7E78?style=flat-square" alt="Apache-2.0" /></a>
-  <a href="https://www.conventionalcommits.org"><img src="https://img.shields.io/badge/commits-Conventional-E06B4A?style=flat-square" alt="Conventional Commits" /></a>
-</p>
+[![Documentation](https://img.shields.io/badge/docs-docs.jacobpevans.com-4FB3A9?style=flat-square)](https://docs.jacobpevans.com)
+[![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-2F7E78?style=flat-square)](https://www.apache.org/licenses/LICENSE-2.0)
+[![Conventional Commits](https://img.shields.io/badge/commits-Conventional-E06B4A?style=flat-square)](https://www.conventionalcommits.org)
 
 ## What lives here
 
@@ -29,33 +27,27 @@ off.)
 
 ### ai
 
-| Repository | Description |
-| --- | --- |
-| [Jacobs_App_for_Dify](https://github.com/jpe-splunk/Jacobs_App_for_Dify) | Splunk app: explores Dify activity through dashboards, searches, and alerts. |
+- [Jacobs_App_for_Dify](https://github.com/jpe-splunk/Jacobs_App_for_Dify): Splunk app: explores Dify activity through dashboards, searches, and alerts.
 
 ### homelab
 
-| Repository | Description |
-| --- | --- |
-| [Jacobs_Alerts_for_Homelab](https://github.com/jpe-splunk/Jacobs_Alerts_for_Homelab) | Splunk app: provides shared alerts and KPI dashboards for homelab operations. |
+- [Jacobs_Alerts_for_Homelab](https://github.com/jpe-splunk/Jacobs_Alerts_for_Homelab): Splunk app: provides shared alerts and KPI dashboards for homelab
+  operations.
 
 ### Other
 
-| Repository | Description |
-| --- | --- |
-| [Jacobs_App_for_LiteLLM](https://github.com/jpe-splunk/Jacobs_App_for_LiteLLM) | Splunk app for LiteLLM router searches and alerts. |
-| [Jacobs_App_for_OpenBao](https://github.com/jpe-splunk/Jacobs_App_for_OpenBao) | Splunk app for OpenBao searches and alerts. |
-| [Jacobs_App_for_Proxmox](https://github.com/jpe-splunk/Jacobs_App_for_Proxmox) | Splunk app for Proxmox searches and alerts. |
-| [Jacobs_App_for_vLLM](https://github.com/jpe-splunk/Jacobs_App_for_vLLM) | Splunk app for vLLM serving. |
-| [Jacobs_Telemetry_Flow_App](https://github.com/jpe-splunk/Jacobs_Telemetry_Flow_App) | Splunk app for the Cribl telemetry flow. |
-| [splunk-acs-config](https://github.com/jpe-splunk/splunk-acs-config) | Pull, document, compare and push Splunk Cloud ACS settings (indexes, HEC tokens, allowlists, roles) as JSON files |
+- [Jacobs_App_for_LiteLLM](https://github.com/jpe-splunk/Jacobs_App_for_LiteLLM): Splunk app for LiteLLM router searches and alerts.
+- [Jacobs_App_for_OpenBao](https://github.com/jpe-splunk/Jacobs_App_for_OpenBao): Splunk app for OpenBao searches and alerts.
+- [Jacobs_App_for_Proxmox](https://github.com/jpe-splunk/Jacobs_App_for_Proxmox): Splunk app for Proxmox searches and alerts.
+- [Jacobs_App_for_vLLM](https://github.com/jpe-splunk/Jacobs_App_for_vLLM): Splunk app for vLLM serving.
+- [Jacobs_Telemetry_Flow_App](https://github.com/jpe-splunk/Jacobs_Telemetry_Flow_App): Splunk app for the Cribl telemetry flow.
+- [splunk-acs-config](https://github.com/jpe-splunk/splunk-acs-config): Pull, document, compare and push Splunk Cloud ACS settings (indexes, HEC tokens,
+  allowlists, roles) as JSON files
 
 ### profile
 
-| Repository | Description |
-| --- | --- |
-| [.agents](https://github.com/jpe-splunk/.agents) | Reusable agent skills for authoring and maintaining Splunk apps and workflows. |
-| [.github](https://github.com/jpe-splunk/.github) | Organization profile and community defaults for Splunk app and observability projects. |
+- [.agents](https://github.com/jpe-splunk/.agents): Reusable agent skills for authoring and maintaining Splunk apps and workflows.
+- [.github](https://github.com/jpe-splunk/.github): Organization profile and community defaults for Splunk app and observability projects.
 
 ## Archived repositories (0)
 
